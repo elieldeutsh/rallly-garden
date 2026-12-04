@@ -19,19 +19,27 @@
 
 :root {
   /* Hue of the --color-gray-* scale in @theme; change both together */
-  --gray-hue: 286.033;
+  --gray-hue: 130;
 
   /* Corner radius of a 36px control; every control and popup radius derives from it */
-  --control-radius: 10px;
-  --primary: var(--primary-light, var(--color-indigo-600));
-  --primary-foreground: var(--primary-light-foreground, var(--color-white));
+  --control-radius: 14px;
+  --primary: var(--primary-light, #6b5b9a); /* wisteria */
+  --primary-foreground: var(--primary-light-foreground, #ffffff);
+
+  /* Secret garden palette (Monet) */
+  --garden-rose: #d98e9c;
+  --garden-gold: #e9d79b;
+  --garden-pad: #dcebd5;
+  --garden-pad-ink: #2f5b3a;
+  --garden-wisteria-soft: #ebe5f3;
+  --garden-pond: 120 170 200;
   --state-shade: black;
 
   --button-outline: rgba(0, 0, 0, 0.1);
   --menu-item-outline: rgba(0, 0, 0, 0.05);
 
-  --border: var(--color-gray-200);
-  --border-muted: var(--color-gray-100);
+  --border: #d3d9c2;
+  --border-muted: #e3e8d3;
 
   --input: var(--color-gray-200);
   --input-foreground: var(--color-gray-800);
@@ -42,30 +50,30 @@
   --destructive-solid: var(--color-rose-600);
   --destructive-foreground: var(--color-rose-100);
 
-  --background: var(--color-white);
-  --foreground: var(--color-gray-800);
+  --background: #eef0e2;
+  --foreground: #2f3a33;
 
-  --accent: color-mix(in oklab, var(--color-gray-500) 10%, transparent);
-  --accent-border: var(--color-gray-300);
-  --accent-foreground: var(--color-gray-800);
+  --accent: #ebe5f3;
+  --accent-border: #cfc5e3;
+  --accent-foreground: #2f3a33;
 
   --action-bar: var(--color-gray-800);
   --action-bar-border: var(--color-gray-700);
   --action-bar-foreground: var(--color-gray-100);
 
-  --muted: var(--color-gray-100);
-  --muted-foreground: var(--color-gray-600);
-  --muted-border: var(--color-gray-200);
+  --muted: #e6ead8;
+  --muted-foreground: #5a6655;
+  --muted-border: #d3d9c2;
 
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-gray-800);
-  --popover-accent: color-mix(in oklab, var(--color-gray-500) 10%, transparent);
-  --popover-border: var(--color-gray-200);
+  --popover: #fffcf4;
+  --popover-foreground: #2f3a33;
+  --popover-accent: #ebe5f3;
+  --popover-border: #d3d9c2;
 
-  --card: var(--color-white);
-  --card-border: var(--color-gray-200);
-  --card-accent: rgba(0, 0, 0, 0.02);
-  --card-foreground: var(--color-gray-800);
+  --card: #fffcf4;
+  --card-border: #d3d9c2;
+  --card-accent: rgba(107, 91, 154, 0.05);
+  --card-foreground: #2f3a33;
 
   --sidebar: var(--color-gray-50);
   --sidebar-foreground: var(--color-gray-800);
@@ -76,14 +84,14 @@
 }
 
 .dark {
-  --background: var(--color-gray-900);
-  --foreground: var(--color-white);
+  --background: #121a1c;
+  --foreground: #eef0e6;
 
   --button-outline: rgba(255, 255, 255, 0.05);
   --menu-item-outline: rgba(255, 255, 255, 0.05);
 
-  --primary: var(--primary-dark, var(--color-indigo-500));
-  --primary-foreground: var(--primary-dark-foreground, var(--color-white));
+  --primary: var(--primary-dark, #b8a6e3);
+  --primary-foreground: var(--primary-dark-foreground, #1a1530);
   --state-shade: white;
 
   --sidebar: var(--color-gray-900);
@@ -93,7 +101,7 @@
   --sidebar-accent: var(--color-gray-800);
   --sidebar-accent-foreground: var(--color-gray-50);
 
-  --border: oklch(0.32 0.006 var(--gray-hue));
+  --border: #34423f;
   --border-muted: var(--color-gray-800);
 
   --input: rgba(255, 255, 255, 0.1);
@@ -109,20 +117,24 @@
   --accent-border: var(--color-gray-600);
   --accent-foreground: var(--color-gray-100);
 
-  --muted: var(--color-gray-800);
-  --muted-foreground: var(--color-gray-300);
-  --muted-border: var(--color-gray-700);
+  --muted: #222e2f;
+  --muted-foreground: #a9b3a5;
+  --muted-border: #34423f;
 
-  --popover: var(--color-gray-800);
-  --popover-border: var(--color-gray-700);
-  --popover-foreground: var(--color-gray-100);
-  --popover-accent: var(--color-gray-700);
+  --popover: #1f2b2c;
+  --popover-border: #34423f;
+  --popover-foreground: #eef0e6;
+  --popover-accent: #2a3837;
 
-  --card: oklch(0.24 0.006 var(--gray-hue));
+  --card: #1a2425;
   /* Matches the outline on the app's other cards (button-outline). */
   --card-border: var(--button-outline);
-  --card-foreground: var(--color-white);
-  --card-accent: oklch(0.26 0.006 var(--gray-hue));
+  --card-foreground: #eef0e6;
+  --card-accent: #202c2d;
+
+  --accent: rgba(184, 166, 227, 0.14);
+  --accent-border: #4a4468;
+  --accent-foreground: #eef0e6;
 }
 
 /*
@@ -138,7 +150,7 @@
 
 .dark [data-sidebar="sidebar"] {
   --sidebar-accent: var(--color-gray-800);
-  --sidebar: oklch(0.24 0.006 var(--gray-hue));
+  --sidebar: #1a2425;
 }
 
 /*
@@ -167,7 +179,7 @@
       [data-slot="popover-content"],
       [data-slot="card"] > *
     ) {
-    --card: oklch(0.31 0.006 var(--gray-hue));
+    --card: #223031;
   }
 }
 
@@ -267,6 +279,8 @@
     0px 1.4113px 1.55262px rgb(17 7 53 / 1%),
     inset 0px 1px 0px rgb(41 56 78 / 5%);
 
+  --font-heading: var(--font-cormorant-garamond), ui-serif, Georgia, serif;
+
   --breakpoint-xs: 375px;
 
   --ease-in-expo: cubic-bezier(0.68, -0.6, 0.32, 1.6);
@@ -327,20 +341,20 @@
   }
 
   --font-sans:
-    var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  --color-gray-50: var(--color-zinc-50);
-  --color-gray-100: var(--color-zinc-100);
-  --color-gray-200: var(--color-zinc-200);
-  --color-gray-300: var(--color-zinc-300);
-  --color-gray-400: var(--color-zinc-400);
-  --color-gray-500: var(--color-zinc-500);
-  --color-gray-600: var(--color-zinc-600);
-  --color-gray-700: var(--color-zinc-700);
-  --color-gray-800: var(--color-zinc-800);
-  --color-gray-900: var(--color-zinc-900);
-  --color-gray-950: var(--color-zinc-950);
+  --color-gray-50: oklch(0.985 0.008 var(--gray-hue));
+  --color-gray-100: oklch(0.962 0.014 var(--gray-hue));
+  --color-gray-200: oklch(0.92 0.02 var(--gray-hue));
+  --color-gray-300: oklch(0.865 0.022 var(--gray-hue));
+  --color-gray-400: oklch(0.71 0.026 var(--gray-hue));
+  --color-gray-500: oklch(0.55 0.03 var(--gray-hue));
+  --color-gray-600: oklch(0.44 0.03 var(--gray-hue));
+  --color-gray-700: oklch(0.37 0.028 var(--gray-hue));
+  --color-gray-800: oklch(0.285 0.024 var(--gray-hue));
+  --color-gray-900: oklch(0.215 0.02 var(--gray-hue));
+  --color-gray-950: oklch(0.15 0.016 var(--gray-hue));
 }
 
 /*
@@ -409,6 +423,51 @@
   }
   body:has([data-sidebar="wrapper"]) {
     @apply bg-sidebar;
+  }
+  /* Painterly washes: rose, wisteria, lily-pad green, pond blue and gold
+   * layered over the page colour. */
+  body {
+    --wash: 1;
+    background-image:
+      radial-gradient(
+        ellipse 55% 45% at 0% 0%,
+        rgb(217 142 156 / calc(0.26 * var(--wash))),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 55% 45% at 100% 0%,
+        rgb(107 91 154 / calc(0.22 * var(--wash))),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 45% 40% at 0% 52%,
+        rgb(120 170 200 / calc(0.24 * var(--wash))),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 55% 50% at 100% 100%,
+        rgb(110 170 120 / calc(0.26 * var(--wash))),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 35% at 45% 100%,
+        rgb(233 215 155 / calc(0.4 * var(--wash))),
+        transparent 70%
+      );
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+  .dark body {
+    --wash: 0.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
+    font-variant-numeric: lining-nums;
   }
   html.light body:has(.page-bg-gray-100) {
     @apply bg-gray-100;
@@ -532,4 +591,10 @@
     animation: none;
     stroke-dashoffset: 0;
   }
+}
+
+/* Primary actions are soft pills. */
+button.bg-primary.text-primary-foreground,
+a.bg-primary.text-primary-foreground {
+  border-radius: 9999px;
 }

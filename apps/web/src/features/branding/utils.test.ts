@@ -6,6 +6,8 @@ import {
   DEFAULT_LOGO_URL,
   DEFAULT_LOGO_URL_DARK,
   DEFAULT_PRIMARY_COLOR,
+  DEFAULT_PRIMARY_COLOR_DARK,
+  DEFAULT_PRIMARY_COLOR_DARK_FOREGROUND,
 } from "./constants";
 import { getPrimaryColorVars, resolveBrandingConfig } from "./utils";
 
@@ -14,7 +16,13 @@ describe("resolveBrandingConfig", () => {
     const config = resolveBrandingConfig({});
 
     expect(config).toEqual({
-      primaryColor: getPrimaryColorVars(DEFAULT_PRIMARY_COLOR),
+      primaryColor: {
+        light: getPrimaryColorVars(DEFAULT_PRIMARY_COLOR).light,
+        lightForeground: getPrimaryColorVars(DEFAULT_PRIMARY_COLOR)
+          .lightForeground,
+        dark: DEFAULT_PRIMARY_COLOR_DARK,
+        darkForeground: DEFAULT_PRIMARY_COLOR_DARK_FOREGROUND,
+      },
       logo: {
         light: DEFAULT_LOGO_URL,
         dark: DEFAULT_LOGO_URL_DARK,
