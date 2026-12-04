@@ -8,6 +8,8 @@ import {
   DEFAULT_LOGO_URL,
   DEFAULT_LOGO_URL_DARK,
   DEFAULT_PRIMARY_COLOR,
+  DEFAULT_PRIMARY_COLOR_DARK,
+  DEFAULT_PRIMARY_COLOR_DARK_FOREGROUND,
   LIGHT_MODE_BACKGROUND,
 } from "./constants";
 
@@ -49,7 +51,11 @@ export function resolveBrandingConfig({
     db?.primaryColor ?? env?.primaryColor ?? DEFAULT_PRIMARY_COLOR;
   const vars = getPrimaryColorVars(primaryColor);
   const primaryColorDark =
-    db?.primaryColorDark ?? env?.primaryColorDark ?? vars.dark;
+    db?.primaryColorDark ??
+    env?.primaryColorDark ??
+    (primaryColor === DEFAULT_PRIMARY_COLOR
+      ? DEFAULT_PRIMARY_COLOR_DARK
+      : vars.dark);
 
   const logo = db?.logo ?? env?.logo ?? null;
   const logoDark = db?.logoDark ?? env?.logoDark ?? logo;
@@ -59,7 +65,10 @@ export function resolveBrandingConfig({
       light: vars.light,
       lightForeground: vars.lightForeground,
       dark: primaryColorDark,
-      darkForeground: getForegroundColor(primaryColorDark),
+      darkForeground:
+        primaryColorDark === DEFAULT_PRIMARY_COLOR_DARK
+          ? DEFAULT_PRIMARY_COLOR_DARK_FOREGROUND
+          : getForegroundColor(primaryColorDark),
     },
     logo: {
       light: resolveStorageUrl(logo ?? DEFAULT_LOGO_URL),

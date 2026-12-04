@@ -5,7 +5,7 @@ import { Toaster } from "@rallly/ui/sonner";
 import { TooltipProvider } from "@rallly/ui/tooltip";
 import { domAnimation, LazyMotion } from "motion/react";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Cormorant_Garamond, Nunito_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import type React from "react";
 import { Suspense } from "react";
@@ -26,9 +26,17 @@ import { featureFlagConfig } from "@/lib/feature-flags/config";
 import { ThemeProvider } from "@/lib/theme";
 import { TRPCProvider } from "@/trpc/client/provider";
 
-const inter = Inter({
+const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
   display: "swap",
+  variable: "--font-nunito-sans",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  variable: "--font-cormorant-garamond",
 });
 
 export const viewport: Viewport = {
@@ -78,7 +86,7 @@ export default async function Root({
   return (
     <html
       lang={locale}
-      className={inter.className}
+      className={`${nunitoSans.variable} ${cormorantGaramond.variable}`}
       suppressHydrationWarning={true}
       style={brandingStyles}
     >
